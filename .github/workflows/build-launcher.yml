@@ -66,7 +66,8 @@ jobs:
           SKIP_BUILD: 0
           SKIP_INSTALL: 1
           TV_HOST: "127.0.0.1"
-          STOCK_LAUNCHER: "com.google.android.tv.launcher"  # dummy to skip TV probe
+          STOCK_LAUNCHER: "com.google.android.tv.launcher"
+          TV_SDK: "34"  # dummy SDK > minSdk (26) to skip TV probe
         run: |
           # Script expects to run from repo root (where tools/ is sibling of launcher/)
           ./launcher/build-and-install.sh
