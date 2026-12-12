@@ -50,7 +50,7 @@ jobs:
           restore-keys: gradle-${{ runner.os }}-
 
       - name: Make build script executable
-        run: chmod +x launcher/build-and-install.sh tools/docker-build.sh
+        run: chmod +x launcher/build-and-install.sh tools/docker-build.sh tools/tv.py
 
       - name: Install Python 3 and venv
         run: |
@@ -62,8 +62,8 @@ jobs:
           SKIP_INSTALL: 1
           TV_HOST: "127.0.0.1"  # dummy, required by script but not used when SKIP_INSTALL=1
         run: |
-          cd launcher
-          ./build-and-install.sh
+          # Script expects to run from repo root (where tools/ is sibling of launcher/)
+          ./launcher/build-and-install.sh
 
       - name: Find APK
         id: find_apk
