@@ -56,6 +56,11 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y python3 python3-venv python3-pip
 
+      - name: Create venv and install Python deps
+        run: |
+          python3 -m venv tools/venv
+          tools/venv/bin/pip install -r tools/requirements.txt
+
       - name: Build launcher (skip install to TV)
         env:
           SKIP_BUILD: 0
