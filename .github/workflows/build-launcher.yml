@@ -65,7 +65,8 @@ jobs:
         env:
           SKIP_BUILD: 0
           SKIP_INSTALL: 1
-          TV_HOST: "127.0.0.1"  # dummy, required by script but not used when SKIP_INSTALL=1
+          TV_HOST: "127.0.0.1"
+          STOCK_LAUNCHER: "com.google.android.tv.launcher"  # dummy to skip TV probe
         run: |
           # Script expects to run from repo root (where tools/ is sibling of launcher/)
           ./launcher/build-and-install.sh
