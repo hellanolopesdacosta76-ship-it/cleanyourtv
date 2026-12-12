@@ -49,28 +49,13 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('launcher/app/build.gradle', 'launcher/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
 
-      - name: Make build script executable
-        run: chmod +x launcher/build-and-install.sh tools/docker-build.sh tools/tv.py
+      - name: Make gradlew executable
+        run: chmod +x launcher/gradlew
 
-      - name: Install Python 3 and venv
+      - name: Build launcher (Gradle only, no TV needed)
         run: |
-          sudo apt-get update && sudo apt-get install -y python3 python3-venv python3-pip
-
-      - name: Create venv and install Python deps
-        run: |
-          python3 -m venv tools/venv
-          tools/venv/bin/pip install -r tools/requirements.txt
-
-      - name: Build launcher (skip install to TV)
-        env:
-          SKIP_BUILD: 0
-          SKIP_INSTALL: 1
-          TV_HOST: "127.0.0.1"
-          STOCK_LAUNCHER: "com.google.android.tv.launcher"
-          TV_SDK: "34"  # dummy SDK > minSdk (26) to skip TV probe
-        run: |
-          # Script expects to run from repo root (where tools/ is sibling of launcher/)
-          ./launcher/build-and-install.sh
+          cd launcher
+          ./gradlew --no-daemon assembleRelease
 
       - name: Find APK
         id: find_apk
