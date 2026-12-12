@@ -56,6 +56,7 @@ jobs:
         env:
           SKIP_BUILD: 0
           SKIP_INSTALL: 1
+          TV_HOST: "127.0.0.1"  # dummy, required by script but not used when SKIP_INSTALL=1
         run: |
           cd launcher
           ./build-and-install.sh
